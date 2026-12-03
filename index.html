@@ -1940,10 +1940,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="news-arrow" id="newsPrev" onclick="newsSlide(-1)" aria-label="이전 소식">&#10094;</button>
     <div class="news-viewport">
       <div class="news-track" id="newsTrack">
+        <div class="news-card cn-card" data-cn="contract2027" role="button" tabindex="0" aria-label="카드뉴스 보기: 11.27 정부 설명회 정리, 2027 태양광 계약시장 이렇게 달라집니다">
+          <div class="news-thumb"><img src="news/news-9-contract2027.jpg?v=20261201b" alt="11.27 정부 설명회 정리, 2027 태양광 계약시장"><span class="cn-flag">카드뉴스 9장</span></div>
+          <div class="news-body">
+            <span class="news-tag">정책정보</span><span class="news-badge-new">NEW</span>
+            <div class="news-title">11.27 정부 설명회 정리 — 2027 태양광 계약시장, 이렇게 달라집니다</div>
+            <div class="news-date">2026.12</div>
+          </div>
+        </div>
         <div class="news-card cn-card" data-cn="rps2027" role="button" tabindex="0" aria-label="카드뉴스 보기: 2027년부터 태양광 RPS 폐지, 경쟁입찰·한전 장기계약으로 전환">
           <div class="news-thumb"><img src="news/news-7-rps2027.jpg" alt="2027년부터 RPS 폐지, 경쟁입찰·한전 장기계약으로 전환"><span class="cn-flag">카드뉴스 6장</span></div>
           <div class="news-body">
-            <span class="news-tag">정책정보</span><span class="news-badge-new">NEW</span>
+            <span class="news-tag">정책정보</span>
             <div class="news-title">2027년부터 태양광 RPS 폐지 — 경쟁입찰·한전 장기계약으로 전환</div>
             <div class="news-date">2026.11</div>
           </div>
@@ -1951,7 +1959,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="news-card cn-card" data-cn="setback" role="button" tabindex="0" aria-label="카드뉴스 보기: 태양광 이격거리 최대 200m로 제한">
           <div class="news-thumb"><img src="news/news-8-setback.jpg" alt="태양광 이격거리 최대 200m로 제한, 도로 이격 규제 폐지"><span class="cn-flag">카드뉴스 5장</span></div>
           <div class="news-body">
-            <span class="news-tag">정책정보</span><span class="news-badge-new">NEW</span>
+            <span class="news-tag">정책정보</span>
             <div class="news-title">태양광 이격거리 최대 200m로 제한 — 도로 이격 규제 폐지(9.18 시행)</div>
             <div class="news-date">2026.11</div>
           </div>
@@ -2267,13 +2275,14 @@ function submitForm(){
 <script>
 (function(){
   var SETS={
+    contract2027:{title:'11.27 정부 설명회 정리 — 2027 태양광 계약시장, 이렇게 달라집니다',dir:'news/cardnews/contract2027/',n:9,v:'20261201b'},
     rps2027:{title:'2027년부터 태양광 RPS 폐지 — 경쟁입찰·한전 장기계약으로 전환',dir:'news/cardnews/rps2027/',n:6},
     setback:{title:'태양광 이격거리 최대 200m로 제한 — 도로 이격 규제 폐지',dir:'news/cardnews/setback/',n:5}
   };
   var m=document.getElementById('cn-modal'); if(!m) return;
   var img=m.querySelector('img'), cap=m.querySelector('.cn-cap'), cnt=m.querySelector('.cn-count'), dots=m.querySelector('.cn-dots');
   var prev=m.querySelector('.cn-prev'), next=m.querySelector('.cn-next'), cur=null, i=0, last=null;
-  function src(k){ return cur.dir+(k<9?'0':'')+(k+1)+'.jpg'; }
+  function src(k){ return cur.dir+(k<9?'0':'')+(k+1)+'.jpg'+(cur.v?'?v='+cur.v:''); }
   function show(){
     img.src=src(i); img.alt=cur.title+' ('+(i+1)+'/'+cur.n+')';
     cnt.textContent=(i+1)+' / '+cur.n; prev.disabled=(i===0); next.disabled=(i===cur.n-1);
